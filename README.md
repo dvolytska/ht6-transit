@@ -1,6 +1,8 @@
 # HT6 Transit: ride the weekend, find your photos
 
-**Live prototype: [dvolytska.github.io/ht6-transit](https://dvolytska.github.io/ht6-transit/)** · A concept for Hack the 6ix, Toronto's summer hackathon
+🏆 **1st place at the [Hack the 6ix Design Sprint](https://luma.com/supportthe6ix)** (Support the 6ix, Toronto, 5 Dec 2026)
+
+**Live prototype: [dvolytska.github.io/ht6-transit](https://dvolytska.github.io/ht6-transit/)**
 
 ![The HT6 Transit system map, with Saturday's Line 2 highlighted](docs/screenshots/map.jpg)
 
@@ -67,6 +69,6 @@ To run it locally, open `index.html` in a browser, or serve the folder with any 
 
 ## About
 
-Designed and built by Daryna Volytska. I used Claude Code to develop the idea and build it in code for faster prototyping.
+Designed and built by Daryna Volytska in one afternoon at the Hack the 6ix Design Sprint, a hands-on design challenge hosted by Hack the 6ix as part of Support the 6ix, where it won 1st place. I used Claude Code to develop the idea and build it in code for faster prototyping.
 
 Photos are from Hack the 6ix and are placeholders for this prototype.
