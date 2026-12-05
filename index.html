@@ -522,6 +522,42 @@ a.mini{text-decoration:none;color:var(--ink)}
 .offl .nm b{display:block}
 .ubar{display:flex;justify-content:flex-end;gap:10px;margin-top:28px}
 #uPrev .small{font-size:var(--body)}
+.upw.wide{max-width:1120px}
+.bh{font-size:clamp(34px,4vw,48px)!important;margin-bottom:6px!important}
+.bd{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:48px;align-items:start;margin-top:36px}
+.rs{position:relative;display:grid;grid-template-columns:28px minmax(0,1fr);gap:0 16px;padding-bottom:32px}
+.rs::before{content:"";position:absolute;left:11px;top:6px;bottom:-6px;width:6px;border-radius:3px;background:var(--lc)}
+.rs:last-child::before{bottom:auto;height:0}
+.rs.end::before{bottom:calc(100% - 20px)}
+.rdot{position:relative;z-index:1;width:20px;height:20px;margin:4px 0 0 4px;border-radius:50%;background:var(--bg);border:5px solid var(--lc);box-sizing:border-box}
+.rh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;min-height:28px}
+.rh b{font-size:var(--h3);line-height:1.2}
+.rh .when{color:var(--mute);font-size:var(--sm)}
+.rph{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.up2{position:relative;height:120px;border-radius:8px;overflow:hidden;flex:none;background:var(--ph)}
+.up2 img{height:100%;width:auto;display:block}
+.up2 .rm{position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:50%;background:rgba(17,17,17,.72);color:#fff;font-size:16px;line-height:1;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .15s}
+.up2:hover .rm,.up2 .rm:focus-visible{opacity:1}
+@media (hover:none){.up2 .rm{opacity:1}}
+.radd{height:120px;width:120px;border-radius:8px;border:2px dashed light-dark(#d6d6d6,#3a3a3a);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:var(--sm);font-weight:700;color:var(--mute);cursor:pointer;transition:border-color .15s,color .15s}
+.radd:hover,.radd:focus-within{border-color:var(--ink);color:var(--ink)}
+.rs.off .rdot{border-style:dashed;border-color:var(--mute)}
+.rs.off .up2 img{filter:grayscale(1);opacity:.5}
+.rs.off .note{flex-basis:100%;color:var(--mute);font-size:var(--sm)}
+.rs.off .mini{margin-left:auto}
+.tix{position:sticky;top:24px;display:flex;flex-direction:column;gap:6px;padding:20px;border:2px solid var(--ink);border-radius:14px;background:var(--bg)}
+.tixtop{display:flex;justify-content:space-between;align-items:center;font-size:var(--cap);color:var(--mute)}
+.tixtop .bdg{width:22px;height:22px;font-size:12px;margin-left:4px}
+.tixn{font-size:32px;line-height:1.1;margin-top:6px}
+.tixcut{position:relative;height:0;border-top:2px dashed var(--ink);margin:16px -20px}
+.tixcut::before,.tixcut::after{content:"";position:absolute;top:-11px;width:20px;height:20px;border-radius:50%;background:var(--bg);border:2px solid var(--ink)}
+.tixcut::before{left:-12px}.tixcut::after{right:-12px}
+.tix .uas{max-width:none;min-width:0}
+.tixgo{width:100%;justify-content:center;height:48px;margin-top:10px;font-size:var(--body)}
+.tixgo:disabled{opacity:.4;cursor:not-allowed}
+.tixx{align-self:center;font-size:var(--sm);font-weight:700;padding:8px}
+@media(max-width:860px){.bd{grid-template-columns:1fr;gap:8px}.tix{position:sticky;top:auto;bottom:8px;flex-direction:row;flex-wrap:wrap;align-items:flex-end;gap:10px;padding:12px;box-shadow:0 10px 30px rgba(0,0,0,.12);border-width:1.5px}.tixtop,.tixn,#tixStops,.tixcut,.tixx{display:none}.tix .uas{flex:1;min-width:160px}.tix .uas label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.tixgo{width:auto;margin:0;padding:0 18px}}
+@media(max-width:600px){.up2,.radd{height:96px}.radd{width:96px}.tix .uas{min-width:100%}.tixgo{flex:1}}
 .ug{margin-top:40px}
 .ugh{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
 .ugh .bdg{width:24px;height:24px;font-size:13px}
@@ -571,12 +607,19 @@ a.mini{text-decoration:none;color:var(--ink)}
 <p class="small" style="margin:24px 0 0;text-align:center">No photos handy? <button class="lnkb" id="uSample">Try with sample photos</button></p>
 </section>
 <section id="uPrev" hidden>
-<h1 id="upTitle">18 photos ready</h1>
+<h1 class="bh"><span id="upTitle">Ready to board</span></h1>
 <p class="small" style="margin:0">Sorted into stops by when each one was taken. Remove any you don't want.</p>
-<div id="uGroups"></div>
-<div class="ubar2" role="region" aria-label="Upload">
+<div class="bd">
+<div class="route" id="uGroups"></div>
+<aside class="tix" aria-label="Upload">
+<div class="tixtop"><span>Transfer · Upload</span><span id="tixLines"></span></div>
+<b class="tixn" id="tixN">16 photos</b>
+<span class="small" id="tixStops"></span>
+<div class="tixcut" aria-hidden="true"></div>
 <div class="uas"><label for="uName">Uploading as</label><input id="uName" placeholder="Your name, for the photo credit" autocomplete="name" aria-describedby="uErr"><span class="err" id="uErr" hidden>Add your name for the photo credit</span></div>
-<div class="ubtn"><button class="lnkb" id="uBack">Cancel</button><button class="act" id="uGo">Upload 16 photos</button></div>
+<button class="act tixgo" id="uGo">Upload 16 photos</button>
+<button class="lnkb tixx" id="uBack">Cancel</button>
+</aside>
 </div>
 </section>
 <section id="uDone" hidden>
@@ -809,13 +852,17 @@ function addMore(files){const extra=makeItems(files.length,files),g=up.groups[up
 const plural=(n,w)=>`${fmt(n)} ${w}${n===1?'':'s'}`;
 function renderPrev(){const good=up.groups.reduce((a,g)=>a+g.items.length,0);
 if(!good&&!up.off.length){resetUp();return;}
-$('upTitle').textContent=`${plural(good,'photo')} ready`;
-const tile=(it,where)=>`<div class="uph" style="${thumbStyle(it)}"><button class="rm" data-rm="${it.id}" aria-label="Remove this photo${where?' from '+where:''}">×</button></div>`;
+document.querySelector('.upw').classList.add('wide');
+$('upTitle').innerHTML=`Ready to board <span style="color:var(--mute);white-space:nowrap">· ${plural(good,'photo')}</span>`;
+const tile=(it,where)=>`<div class="up2"><img src="${it.src}" alt="" loading="lazy"><button class="rm" data-rm="${it.id}" aria-label="Remove this photo${where?' from '+where:''}">×</button></div>`;
 let h=up.groups.map((g,gi)=>{const l=L[g.li],st=l.stops[g.si],last=gi===up.groups.length-1;
-return `<section class="ug" aria-label="${st[0]}"><div class="ugh"><span class="bdg" style="background:${l.c};color:${l.ink}">${l.id}</span><b>${st[0]}</b><span class="when">${l.name.slice(0,3)}, ${st[1]}</span><span class="n">${plural(g.items.length,'photo')}</span></div><div class="ugrid">${g.items.map(it=>tile(it,st[0])).join('')}${last?`<label class="uadd"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add more<input type="file" accept="image/*" multiple class="sr" id="uAddMore"></label>`:''}</div></section>`;}).join('');
+return `<section class="rs${last&&!up.off.length?' end':''}" style="--lc:${l.c}" aria-label="${st[0]}"><span class="rdot"></span><div><div class="rh"><b>${st[0]}</b><span class="when">${l.name.slice(0,3)}, ${st[1]} · ${plural(g.items.length,'photo')}</span></div><div class="rph">${g.items.map(it=>tile(it,st[0])).join('')}${last?`<label class="radd"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add more<input type="file" accept="image/*" multiple class="sr" id="uAddMore"></label>`:''}</div></div></section>`;}).join('');
 if(up.off.length){const g0=up.groups[0],to=g0?L[g0.li].stops[g0.si][0]:'';
-h+=`<section class="ug offg" aria-label="Off the line"><div class="ugh"><b>Off the line</b><span class="when">${plural(up.off.length,'photo')}</span>${g0?`<button class="mini" id="uOffMove">Add to ${to}</button>`:''}<span class="note">Taken outside July 17–19, so they won't be uploaded unless you add them to a stop.</span></div><div class="ugrid">${up.off.map(it=>tile(it)).join('')}</div></section>`;}
+h+=`<section class="rs off end" style="--lc:transparent" aria-label="Off the line"><span class="rdot"></span><div><div class="rh"><b>Off the line</b><span class="when">${plural(up.off.length,'photo')}</span>${g0?`<button class="mini" id="uOffMove">Add to ${to}</button>`:''}<span class="note">Taken outside July 17–19, so they won't be uploaded unless you add them to a stop.</span></div><div class="rph">${up.off.map(it=>tile(it)).join('')}</div></div></section>`;}
 $('uGroups').innerHTML=h;
+const lines=[...new Set(up.groups.map(g=>g.li))];
+$('tixLines').innerHTML=lines.map(i=>`<span class="bdg" style="background:${L[i].c};color:${L[i].ink}">${L[i].id}</span>`).join('');
+$('tixN').textContent=plural(good,'photo');$('tixStops').textContent=`To ${plural(up.groups.length,'stop')}${up.off.length?` · ${up.off.length} off the line`:''}`;
 $('uGo').textContent=`Upload ${plural(good,'photo')}`;$('uGo').disabled=!good;}
 $('uGroups').addEventListener('click',e=>{const rm=e.target.closest('[data-rm]');if(rm){const id=+rm.dataset.rm;up.groups.forEach(g=>g.items=g.items.filter(i=>i.id!==id));up.groups=up.groups.filter(g=>g.items.length);up.off=up.off.filter(i=>i.id!==id);renderPrev();return;}
 if(e.target.closest('#uOffMove')){const g=up.groups[0],n=up.off.length;g.items.push(...up.off);up.off=[];renderPrev();toast(`Added ${plural(n,'photo')} to ${L[g.li].stops[g.si][0]}`);}});
@@ -832,9 +879,9 @@ $('udTitle').textContent=`${plural(good,'photo')} uploaded`;
 $('udSub').textContent='Added to '+[...new Set(names)].join(', ').replace(/, ([^,]*)$/,' and $1')+`, credited to ${name}.`;
 const show=all.slice(0,good>6?5:6);$('udTh').innerHTML=show.map(it=>`<div class="uph" style="${thumbStyle(it)}"></div>`).join('')+(good>6?`<div class="uph" style="${thumbStyle(all[5])}"><span class="more">+${good-5}</span></div>`:'');
 const f=up.groups[0];$('udView').href=`#line-${f.li+1}-stop-${f.si}`;
-$('uPrev').hidden=true;$('uDone').hidden=false;window.scrollTo(0,0);const tr=document.querySelector('.train');tr.style.animation='none';tr.offsetWidth;tr.style.animation='';};
+$('uPrev').hidden=true;$('uDone').hidden=false;document.querySelector('.upw').classList.remove('wide');window.scrollTo(0,0);const tr=document.querySelector('.train');tr.style.animation='none';tr.offsetWidth;tr.style.animation='';};
 $('udMore').onclick=resetUp;
-function resetUp(){$('uChoose').hidden=false;$('uPrev').hidden=true;$('uDone').hidden=true;try{const n=localStorage.getItem('ht6name');if(n)$('uName').value=n;}catch(_){}}
+function resetUp(){document.querySelector('.upw').classList.remove('wide');$('uChoose').hidden=false;$('uPrev').hidden=true;$('uDone').hidden=true;try{const n=localStorage.getItem('ht6name');if(n)$('uName').value=n;}catch(_){}}
 function route(){
 const h=location.hash.slice(1)||'map',m=h.match(/^line-([123])$/),sm=h.match(/^line-([123])-stop-(\d+)$/),soon=false,upv=h==='upload',sh=h==='shared',fv=h==='saved';
 $('vMap').hidden=!!m||!!sm||soon||sh||fv||upv;$('adv').hidden=advOff||$('vMap').hidden;$('vUp').hidden=!upv;if(upv){resetUp();window.scrollTo(0,0);}$('vShared').hidden=!sh;$('vFavs').hidden=!fv;$('nFav').classList.toggle('on',fv);if(fv){renderFavs();window.scrollTo(0,0);}if(sh){renderShares();window.scrollTo(0,0);}$('vLine').hidden=!m;$('vStop').hidden=!sm;$('vSoon').hidden=!soon;
