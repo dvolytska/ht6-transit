@@ -27,7 +27,6 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset
 .small{font-size:var(--sm);color:var(--mute)}
 .ph[data-p]{background-size:cover;background-position:center}
 .ph[data-p]::before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 60%,rgba(0,0,0,.28));pointer-events:none}
-.vimg{background-size:contain!important;background-repeat:no-repeat!important;background-position:center!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -49,10 +48,12 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset
 @media(max-width:760px){.nav a{padding:4px 10px 0}.top .up{padding:0 14px}}
 @media(max-width:600px){.top .wrap{flex-wrap:wrap;height:auto;padding-top:10px;gap:0 12px}.logo{font-size:17px;height:44px}.top .up{margin-left:auto;width:44px;padding:0;justify-content:center}.up span{display:none}.nav{order:3;width:100%;margin:8px 0 0;gap:0;border-top:1px solid #333;align-self:auto}.nav a{flex:1;justify-content:center;padding:12px 4px 9px;font-size:var(--sm)}}
 .adv{background:light-dark(#FFF6D6,#2b2610);border-bottom:1px solid light-dark(#EBD98F,#4a4120)}
-.adv .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px;font-size:var(--sm)}
+.adv .wrap{display:flex;align-items:center;gap:12px;flex-wrap:nowrap;padding-top:9px;padding-bottom:9px;font-size:14px;line-height:1.35}
+.adv .msg{flex:1;min-width:0}
 .adv .at{display:inline-flex;align-items:center;gap:8px;font-weight:700}
 .adv .bdg{width:24px;height:24px;font-size:13px;background:var(--l1);color:#111}
-.adv button{margin-left:auto;font-weight:700;padding:8px 0;text-decoration:underline;text-underline-offset:3px}
+.adv button{flex:none;margin-left:auto;font-weight:700;padding:6px 0;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:900px){.adv .at .lbl{display:none}}
 .adv[hidden]{display:none}
 body{display:flex;flex-direction:column;min-height:100vh}body>main{flex:none}
 .foot{background:#111;color:#cfcfcf;margin-top:auto}
@@ -70,7 +71,7 @@ body{display:flex;flex-direction:column;min-height:100vh}body>main{flex:none}
 <nav class="nav"><a href="#map" id="nMap">Map</a><a href="#shared" id="nLines">My shares</a><a href="#saved" id="nFav">Saved</a></nav>
 <a class="up" href="#upload"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 16V4M6 10l6-6 6 6M4 20h16"/></svg><span>Upload</span></a>
 </div></header>
-<div class="adv" id="adv" role="status"><div class="wrap"><span class="at"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D9A43A" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg>Service advisory</span><span class="bdg">1</span><span>Opening moved to 7:30 PM after a late start. Main Stage photos have been re&#8209;sorted.</span><button id="advX">Close</button></div></div>
+<div class="adv" id="adv" role="status"><div class="wrap"><span class="at"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D9A43A" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg><span class="lbl">Service advisory</span></span><span class="bdg" aria-label="Line 1">1</span><span class="msg">Opening moved to 7:30 PM after a late start. Main Stage photos have been re&#8209;sorted.</span><button id="advX">Close</button></div></div>
 
 <svg width="0" height="0" style="position:absolute"><symbol id="hrt" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.2-8.6C1.2 8.2 3.3 4.5 6.9 4.5c2 0 3.4 1.1 5.1 3 1.7-1.9 3.1-3 5.1-3 3.6 0 5.7 3.7 4.1 6.9C19 15.6 12 20 12 20z"/></symbol></svg>
 
@@ -326,7 +327,7 @@ a.mini{text-decoration:none;color:var(--ink)}
 .vtop{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;padding:14px 18px;font-size:var(--sm);color:#bbb}
 .vx{width:44px;height:44px;border-radius:50%;color:#fff;font-size:26px}
 .vx:hover,.vnav:hover{background:rgba(255,255,255,.1)}
-.vimg{align-self:center;justify-self:center;width:min(100%,calc((100vh - 170px)*1.5));aspect-ratio:3/2;background:#3a3a3a;border-radius:6px}
+.vimg{align-self:center;justify-self:center;display:block;width:100%;height:calc(100vh - 170px);max-height:calc(100vh - 170px);object-fit:contain}
 .vnav{align-self:center;justify-self:center;width:52px;height:52px;border-radius:50%;color:#fff;font-size:24px}
 .vnav[hidden]{visibility:hidden;display:block}
 .vbot{grid-column:1/-1;display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:14px 18px}
@@ -385,7 +386,7 @@ a.mini{text-decoration:none;color:var(--ink)}
 <div class="vw" id="vw" role="dialog" aria-modal="true" aria-label="Photo viewer">
 <div class="vtop"><span id="vPos"></span><button class="vx" id="vClose" aria-label="Close">×</button></div>
 <button class="vnav vprev" id="vPrev" aria-label="Previous photo">←</button>
-<div class="vimg"></div>
+<img class="vimg" alt="">
 <button class="vnav vnext" id="vNext" aria-label="Next photo">→</button>
 <div class="vbot"><span id="vBy"></span><a class="vgo" id="vGo" hidden></a><span style="flex:1"></span><button id="vFav"><svg width="18" height="18"><use href="#hrt"/></svg><span>Save</span></button><button id="vMove" hidden>Move to another stop</button><button id="vDl"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Download</button><button class="pri" id="vSh"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 002 2h10a2 2 0 002-2v-6"/></svg>Share</button></div>
 </div>
@@ -728,13 +729,13 @@ function openViewer(q){G=null;lastFocus=document.activeElement;vq=q;$('vw').clas
 function openGallery(items,start){if(!items.length)return;G=items;lastFocus=document.activeElement;vq=start;$('vw').classList.add('on');showV();$('vClose').focus();}
 function setFavUI(k){const on=favs.has(k);$('vFav').classList.toggle('on',on);$('vFav').lastChild.textContent=on?'Saved':'Save';document.querySelectorAll(`.hb[data-k="${k}"]`).forEach(b=>b.classList.toggle('on',on));}
 function showV(){const img=document.querySelector('.vimg');
-if(G){const it=G[vq];$('vPos').textContent=`${it.title} · ${fmt(vq+1)} of ${fmt(G.length)}`;$('vBy').textContent='Photo by '+it.by;img.style.backgroundImage=`url(${phUrl(it.n)})`;
+if(G){const it=G[vq];$('vPos').textContent=`${it.title} · ${fmt(vq+1)} of ${fmt(G.length)}`;$('vBy').textContent='Photo by '+it.by;img.src=phUrl(it.n);img.alt=`${it.title}, photo by ${it.by}`;
 $('vPrev').hidden=vq<=0;$('vNext').hidden=vq>=G.length-1;$('vFav').hidden=!it.k;if(it.k)setFavUI(it.k);$('vMove').hidden=true;
 const go=$('vGo');go.hidden=!it.href;if(it.href){go.href=it.href;go.textContent=`Go to ${it.title} →`;}return;}
 $('vGo').hidden=true;$('vFav').hidden=false;
 const i=sv.list[vq],k=`${sv.l}-${sv.si}-${i}`,st=L[sv.l-1].stops[sv.si];
 $('vPos').textContent=`${st[0]} · ${fmt(vq+1)} of ${fmt(sv.list.length)}`;$('vBy').textContent='Photo by '+who(i,sv.si);
-paint();const t=document.querySelector(`#sGrid .ph[data-q="${vq}"]`);if(t&&t.dataset.p)img.style.backgroundImage=`url(${phUrl(+t.dataset.p)})`;
+paint();const t=document.querySelector(`#sGrid .ph[data-q="${vq}"]`);if(t&&t.dataset.p){img.src=phUrl(+t.dataset.p);img.alt=`${st[0]}, photo by ${who(i,sv.si)}`;}
 $('vPrev').hidden=vq<=0;$('vNext').hidden=vq>=sv.list.length-1;setFavUI(k);$('vMove').hidden=!isMine(i,sv.si);}
 function closeV(){$('vw').classList.remove('on');G=null;if(lastFocus&&document.contains(lastFocus))lastFocus.focus();}
 function stepV(d){const n=vq+d,len=G?G.length:sv.list.length;if(n<0||n>=len)return;vq=n;if(!G)while(sv.shown<=vq)more();showV();}
