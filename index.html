@@ -398,7 +398,7 @@ a.mini{text-decoration:none;color:var(--ink)}
 .shh h1{margin:0;font-size:var(--h1);line-height:1.05;letter-spacing:-.02em}
 .tks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 24px;padding-bottom:88px}
 .tk{display:flex;flex-direction:column;gap:10px}
-.tkc{display:flex;border:2px solid var(--ink);border-radius:10px;background:var(--bg);min-height:190px}
+.tkc{--nx:calc(100% - 123px);display:flex;border:2px solid var(--ink);border-radius:10px;background:var(--bg);min-height:190px;-webkit-mask:radial-gradient(circle 10px at var(--nx) 0,#0000 97%,#000) top/100% 51% no-repeat,radial-gradient(circle 10px at var(--nx) 100%,#0000 97%,#000) bottom/100% 51% no-repeat;mask:radial-gradient(circle 10px at var(--nx) 0,#0000 97%,#000) top/100% 51% no-repeat,radial-gradient(circle 10px at var(--nx) 100%,#0000 97%,#000) bottom/100% 51% no-repeat}
 .edge{width:12px;flex:none;border-radius:8px 0 0 8px}
 .tmain{flex:1;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
 .ttop{display:flex;justify-content:space-between;font-size:var(--cap);color:var(--mute)}
@@ -411,7 +411,7 @@ a.mini{text-decoration:none;color:var(--ink)}
 .tth .ph{width:46px;height:46px;aspect-ratio:auto;flex:none;border-radius:6px}
 .tth .ph .more{font-size:13px}
 .stub{width:122px;flex:none;border-left:2px dashed var(--ink);position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:12px;font-size:var(--cap);color:var(--mute);text-align:center}
-.stub::before,.stub::after{content:"";position:absolute;left:-13px;width:24px;height:24px;box-sizing:border-box;border-radius:50%;background:var(--bg);border:2px solid var(--ink)}
+.stub::before,.stub::after{content:"";position:absolute;left:-13px;width:24px;height:24px;box-sizing:border-box;border-radius:50%;background:transparent;border:2px solid var(--ink)}
 .stub::before{top:-14px;clip-path:inset(50% -2px -2px -2px)}.stub::after{bottom:-14px;clip-path:inset(-2px -2px 50% -2px)}
 .qr{width:72px;height:72px;color:var(--ink)}
 .tact{display:flex;gap:8px;align-items:center}
@@ -437,7 +437,7 @@ a.mini{text-decoration:none;color:var(--ink)}
 .qrb{background:var(--bg);border-radius:14px;padding:28px;text-align:center;max-width:340px;width:100%}
 .qrb .qr{width:220px;height:220px}
 @media(max-width:1100px){.tks{grid-template-columns:1fr}}
-@media(max-width:420px){.stub{width:96px}.qr{width:56px;height:56px}}
+@media(max-width:420px){.tkc{--nx:calc(100% - 97px)}.stub{width:96px}.qr{width:56px;height:56px}}
 </style>
 <div class="wrap">
 <div class="shh"><div><h1>My shares</h1><p class="small" style="margin:8px 0 0">All the photos you've shared, in one place. Copy a link again or stop sharing it.</p></div><span class="small" id="shCount"></span></div>
