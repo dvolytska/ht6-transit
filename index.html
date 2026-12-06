@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="light">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hack the 6ix Transit</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,8 +15,8 @@
    PICTURE: a real 45-degree system map with interchanges and Lake Ontario
    COLOUR+TYPE: white/black ground, line yellow, green, purple; Jost as Toronto Subway stand-in
    LAYOUT: header, map hero, line cards; line page = sticky stop strip + stop sections */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f0f0f);--ink:light-dark(#111111,#f4f4f4);--mute:light-dark(#5c5c5c,#a8a8a8);--rule:light-dark(#e3e3e3,#2a2a2a);--soft:light-dark(#f4f4f2,#1b1b1b);--l1:#F5B800;--l2:#00A650;--l3:#9B4F9F;--alert:#E5483B;--lake:light-dark(#cfe6f7,#16303f);--ph:light-dark(#e4e4e1,#2a2a2a);--ph2:light-dark(#d2d2ce,#383838);--h1:clamp(40px,5.2vw,60px);--h2:28px;--h3:22px;--body:18px;--sm:15px;--cap:13px}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:light-dark(#ffffff,#0f0f0f);--ink:light-dark(#111111,#f4f4f4);--mute:light-dark(#5c5c5c,#a8a8a8);--rule:light-dark(#e3e3e3,#2a2a2a);--soft:light-dark(#f4f4f2,#1b1b1b);--l1:#F5B800;--l2:#00A650;--l3:#9B4F9F;--alert:#E5483B;--lake:light-dark(#cfe6f7,#16303f);--ph:light-dark(#e4e4e1,#2a2a2a);--ph2:light-dark(#d2d2ce,#383838);--h1:clamp(40px,5.2vw,60px);--h2:28px;--h3:22px;--body:18px;--sm:15px;--cap:13px}
+:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 "Toronto Subway","Toronto Subway W01 Regular",Jost,"Futura","Century Gothic",system-ui,sans-serif;overflow-x:clip}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
@@ -496,8 +497,6 @@ a.mini{text-decoration:none;color:var(--ink)}
 .drop .dt{font-weight:700;font-size:var(--h3);margin-top:8px}
 .drop .or{font-size:var(--sm);color:var(--mute)}
 .pick{position:relative;display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 22px;border-radius:8px;background:#111;color:#fff;font-weight:700;font-size:var(--sm);cursor:pointer;transition:background .15s}
-:root[data-theme=dark] .pick{background:#fff;color:#111}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .pick{background:#fff;color:#111}}
 .pick:hover{background:#333}
 .pick:focus-within{outline:2px solid #F8C300;outline-offset:3px}
 .lnhint{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:24px}
