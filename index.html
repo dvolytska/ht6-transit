@@ -293,6 +293,8 @@ a.mini{text-decoration:none;color:var(--ink)}
 .stp{line-height:1.2}.stp.on i{margin-bottom:-4px}
 @media(max-width:600px){.strip .wrap{overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}.strip .wrap::-webkit-scrollbar{display:none}.track{min-width:calc(var(--n)*70px)}.stp{flex:1 0 0;min-width:0;font-size:14px;padding:0 1px}}
 .stp:focus-visible{outline-offset:-1px;border-radius:8px}
+/* Day header on a phone: title and its line, then the days, then the filters with Share line. 8px inside a group, 24px between groups, 32px around. */
+@media(max-width:600px){.lhead{display:flex;flex-direction:column}.lhead .crumb{align-self:flex-start}.trow{display:contents}.lt{margin-bottom:8px}#lsub{order:1}.days{order:2;margin-top:24px}.lhead .tools{order:3;margin-top:24px;gap:8px}.lhead .tools>span{display:none}.lhead .seg{width:100%}.lhead .seg button{flex:1;padding:0 8px}.lhead .act{width:100%;justify-content:center;height:44px}}
 </style>
 <div class="wrap">
 <div class="lhead">
@@ -711,6 +713,8 @@ secs.forEach(el=>{if(el.getBoundingClientRect().top<=line)a=+el.dataset.i;});
 if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)a=+secs[secs.length-1].dataset.i;mark(a);}
 let raf=0;addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;syncStrip();});},{passive:true});
 let marked=-1;
+/* After a click with a mouse or finger the button lets go of the focus, so the black outline only shows for keyboard use */
+addEventListener('click',e=>{const b=e.detail&&e.target.closest&&e.target.closest('button,a,[role=button]');if(b&&b===document.activeElement)b.blur();});
 function mark(a){document.querySelectorAll('.stp').forEach((e,i)=>{e.classList.toggle('on',i===a);e.classList.toggle('past',i<a);});
 if(a===marked)return;marked=a;const w=$('track').parentElement,b=document.querySelector('.stp.on');if(b)w.scrollTo({left:b.offsetLeft+b.offsetWidth/2-w.clientWidth/2,behavior:'smooth'});}
 
@@ -726,7 +730,7 @@ tr.innerHTML=l.stops.map((s,i)=>`<button class="stp${s[3]?' jx':''}${i===0?' on'
 renderSecs();
 }
 
-$('track').addEventListener('click',e=>{const b=e.target.closest('.stp'),t=b&&$('s'+b.dataset.i);if(b&&e.detail)b.blur();if(t)t.scrollIntoView({behavior:'smooth'});});
+$('track').addEventListener('click',e=>{const b=e.target.closest('.stp'),t=b&&$('s'+b.dataset.i);if(t)t.scrollIntoView({behavior:'smooth'});});
 $('secs').addEventListener('click',e=>{const b=e.target.closest('.hb');if(!b){const t=e.target.closest('.ph');if(t&&!e.target.closest('.more')&&!t.querySelector('.more')){galleryOf(t.closest('.grid').querySelectorAll('.ph'),t);}return;}const k=b.dataset.k;favs.has(k)?favs.delete(k):favs.add(k);if(filt==='fav')renderSecs();else b.classList.toggle('on');});
 $('secs').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.ph[role=button]')){e.preventDefault();e.target.click();}});
 $('filt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filt=b.dataset.f;[...$('filt').children].forEach(x=>x.classList.toggle('on',x===b));renderSecs();});
