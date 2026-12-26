@@ -288,7 +288,11 @@ a.mini{text-decoration:none;color:var(--ink)}
 .xl{font-size:var(--sm);color:#bdbdbd;line-height:1.2}
 .xm{display:flex;align-items:center;gap:10px;font-size:var(--h3);font-weight:700;line-height:1.15}
 .rnd2{width:32px;height:32px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:18px;border:2px solid #fff}
-@media(max-width:600px){.lhead .tools{margin-top:24px}.sec{padding-top:40px}.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.stp{font-size:11px}.stp span{display:none}.stp.on span{display:block}.ph .hb{opacity:1}}
+@media(max-width:600px){.lhead .tools{margin-top:24px}.sec{padding-top:40px}.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.ph .hb{opacity:1}}
+/* On a phone every stop keeps its name, grey until you're there. Days with more than five stops scroll sideways. */
+.stp{line-height:1.2}.stp.on i{margin-bottom:-4px}
+@media(max-width:600px){.strip .wrap{overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}.strip .wrap::-webkit-scrollbar{display:none}.track{min-width:calc(var(--n)*70px)}.stp{flex:1 0 0;min-width:0;font-size:14px;padding:0 1px}}
+.stp:focus-visible{outline-offset:-1px;border-radius:8px}
 </style>
 <div class="wrap">
 <div class="lhead">
@@ -706,7 +710,9 @@ const line=$('track').getBoundingClientRect().bottom+60;let a=0;
 secs.forEach(el=>{if(el.getBoundingClientRect().top<=line)a=+el.dataset.i;});
 if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)a=+secs[secs.length-1].dataset.i;mark(a);}
 let raf=0;addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;syncStrip();});},{passive:true});
-function mark(a){document.querySelectorAll('.stp').forEach((e,i)=>{e.classList.toggle('on',i===a);e.classList.toggle('past',i<a);});}
+let marked=-1;
+function mark(a){document.querySelectorAll('.stp').forEach((e,i)=>{e.classList.toggle('on',i===a);e.classList.toggle('past',i<a);});
+if(a===marked)return;marked=a;const w=$('track').parentElement,b=document.querySelector('.stp.on');if(b)w.scrollTo({left:b.offsetLeft+b.offsetWidth/2-w.clientWidth/2,behavior:'smooth'});}
 
 function renderLine(){
 const l=L[cur-1];
@@ -715,12 +721,12 @@ $('lpills').innerHTML='<span class="lab">Days</span>'+L.map(x=>`<a class="${x.id
 $('ltitle').innerHTML=`<span class="bdg" style="background:${l.c};color:${l.ink}">${l.id}</span><h1>${l.name}</h1>`;
 $('lsub').textContent=`${l.date} · ${l.stops.length} stops · ${fmt(tot(l))} photos`;
 
-const tr=$('track');tr.style.setProperty('--n',l.stops.length);
+marked=-1;const tr=$('track');tr.style.setProperty('--n',l.stops.length);
 tr.innerHTML=l.stops.map((s,i)=>`<button class="stp${s[3]?' jx':''}${i===0?' on':''}" data-i="${i}"><i></i><span>${s[0].replace(' · ','<br>')}</span></button>`).join('');
 renderSecs();
 }
 
-$('track').addEventListener('click',e=>{const b=e.target.closest('.stp'),t=b&&$('s'+b.dataset.i);if(t)t.scrollIntoView({behavior:'smooth'});});
+$('track').addEventListener('click',e=>{const b=e.target.closest('.stp'),t=b&&$('s'+b.dataset.i);if(b&&e.detail)b.blur();if(t)t.scrollIntoView({behavior:'smooth'});});
 $('secs').addEventListener('click',e=>{const b=e.target.closest('.hb');if(!b){const t=e.target.closest('.ph');if(t&&!e.target.closest('.more')&&!t.querySelector('.more')){galleryOf(t.closest('.grid').querySelectorAll('.ph'),t);}return;}const k=b.dataset.k;favs.has(k)?favs.delete(k):favs.add(k);if(filt==='fav')renderSecs();else b.classList.toggle('on');});
 $('secs').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.ph[role=button]')){e.preventDefault();e.target.click();}});
 $('filt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filt=b.dataset.f;[...$('filt').children].forEach(x=>x.classList.toggle('on',x===b));renderSecs();});
