@@ -5,20 +5,19 @@
 <meta name="color-scheme" content="light">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hack the 6ix Transit</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;700&display=swap">
 <style>
-@font-face{font-family:"Toronto Subway";src:url("fonts/toronto-subway.woff2") format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Toronto Subway";src:url("fonts/toronto-subway-bold.woff2") format("woff2");font-weight:700;font-display:swap}
+/* Jost, under the SIL Open Font License (fonts/OFL.txt). Regular is weight 400. Bold is 500 with a bit more space between letters. Both have the round "a". */
+@font-face{font-family:Jost;src:url("fonts/jost-regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Jost;src:url("fonts/jost-bold.woff2") format("woff2");font-weight:700;font-display:swap}
 /* VOICE: clean Toronto transit signage, confident and plain
    IDEA: the weekend is a subway system; days are lines, events are stops
    PICTURE: a real 45-degree system map with interchanges and Lake Ontario
-   COLOUR+TYPE: white/black ground, line yellow, green, purple; Jost as Toronto Subway stand-in
+   COLOUR+TYPE: white/black ground, line yellow, green, purple; Jost, like subway signs
    LAYOUT: header, map hero, line cards; line page = sticky stop strip + stop sections */
 :root{color-scheme:light;--bg:light-dark(#ffffff,#0f0f0f);--ink:light-dark(#111111,#f4f4f4);--mute:light-dark(#5c5c5c,#a8a8a8);--rule:light-dark(#e3e3e3,#2a2a2a);--soft:light-dark(#f4f4f2,#1b1b1b);--l1:#F5B800;--l2:#00A650;--l3:#9B4F9F;--alert:#E5483B;--lake:light-dark(#cfe6f7,#16303f);--ph:light-dark(#e4e4e1,#2a2a2a);--ph2:light-dark(#d2d2ce,#383838);--h1:clamp(40px,5.2vw,60px);--h2:28px;--h3:22px;--body:18px;--sm:15px;--cap:13px}
 :root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 "Toronto Subway","Toronto Subway W01 Regular",Jost,"Futura","Century Gothic",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 Jost,"Futura","Century Gothic",system-ui,sans-serif;overflow-x:clip}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 button:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
@@ -149,7 +148,7 @@ a.mini.fill{height:40px;padding:0 16px;border:0;background:var(--ink);color:var(
 .thumbs .cap i{width:10px;height:10px;border-radius:50%;flex:none}
 .x{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--rule);font-size:18px;line-height:1}
 .map svg{width:100%;height:auto;display:block}
-.map text{fill:var(--ink);font-family:"Toronto Subway","Toronto Subway W01 Regular",Jost,sans-serif;font-size:15px}
+.map text{fill:var(--ink);font-family:Jost,sans-serif;font-size:15px}
 .map .tm{fill:var(--mute);font-size:12.5px}
 .map .nm{font-weight:700}
 .map .ln{cursor:pointer;transition:opacity .25s;outline:none}
@@ -289,7 +288,7 @@ a.mini{text-decoration:none;color:var(--ink)}
 .xm{display:flex;align-items:center;gap:10px;font-size:var(--h3);font-weight:700;line-height:1.15}
 .rnd2{width:32px;height:32px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:18px;border:2px solid #fff}
 @media(max-width:600px){.lhead .tools{margin-top:24px}.sec{padding-top:40px}.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.ph .hb{opacity:1}}
-/* On a phone every stop keeps its name, grey until you're there. Days with more than five stops scroll sideways. */
+/* Portfolio copy only (Dec 26, 2026): on a phone every stop keeps its name, grey until you're there. Days with more than five stops scroll sideways. */
 .stp{line-height:1.2}.stp.on i{margin-bottom:-4px}
 @media(max-width:600px){.strip .wrap{overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}.strip .wrap::-webkit-scrollbar{display:none}.track{min-width:calc(var(--n)*70px)}.stp{flex:1 0 0;min-width:0;font-size:14px;padding:0 1px}}
 .stp:focus-visible{outline-offset:-1px;border-radius:8px}
@@ -416,7 +415,7 @@ a.mini{text-decoration:none;color:var(--ink)}
 .tk .tkc{flex:1}
 .tact{flex:none}
 .tth .ph{width:46px;height:46px;aspect-ratio:auto;flex:none;border-radius:6px}
-.tth .ph .more{font-size:13px}
+.tth .ph .more{font-size:11px;letter-spacing:-.03em}
 .stub{width:122px;flex:none;border-left:2px dashed var(--ink);position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:12px;font-size:var(--cap);color:var(--mute);text-align:center}
 .stub::before,.stub::after{content:"";position:absolute;left:-13px;width:24px;height:24px;box-sizing:border-box;border-radius:50%;background:transparent;border:2px solid var(--ink)}
 .stub::before{top:-14px;clip-path:inset(50% -2px -2px -2px)}.stub::after{bottom:-14px;clip-path:inset(-2px -2px 50% -2px)}

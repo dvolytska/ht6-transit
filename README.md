@@ -49,7 +49,7 @@ Photo counts, names and shares are sample data, so everything resets when you re
 
 ## Design approach
 
-- **The TTC as the design language:** black signage bars, line colours for each day, a Toronto Subway–style typeface, round line badges, interchange stations and Lake Ontario at the bottom of the map. If you've ridden the subway, you already know how to read it.
+- **The TTC as the design language:** black signage bars, line colours for each day, the Jost typeface in the spirit of subway signs, round line badges, interchange stations and Lake Ontario at the bottom of the map. If you've ridden the subway, you already know how to read it.
 - **The photos are the point:** large tiles and real photos everywhere. A photo never sits next to a copy of itself, and only high-resolution shots go in the big tiles.
 - **Back goes where you came from:** the back link names the page you actually came from. Stepping between stops or days doesn't pile up history, so one Back always gets you out.
 - **Hard to do the wrong thing:** off-the-line photos are held back instead of uploaded to the wrong stop, and stopping a share can be undone.
