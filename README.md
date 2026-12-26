@@ -1,6 +1,6 @@
 # HT6 Transit: ride the weekend, find your photos
 
-🏆 **1st place at the [Hack the 6ix Design Sprint](https://luma.com/supportthe6ix)** (Support the 6ix, Toronto, 5 Dec 2026)
+🏆 **1st place at the [Hack The 6ix Design Sprint](https://luma.com/supportthe6ix)** (Support the 6ix, Toronto, 5 Dec 2026)
 
 **Live prototype: [dvolytska.github.io/ht6-transit](https://dvolytska.github.io/ht6-transit/)**
 
@@ -62,13 +62,13 @@ Photo counts, names and shares are sample data, so everything resets when you re
 | --- | --- |
 | Front end | One static HTML page with plain CSS and JavaScript, no framework and no build step |
 | Map | Hand-drawn SVG with 45° lines, interchanges and a hover-friendly hit area on each line |
-| Photos | Hack the 6ix event photos in `img/ht6`, used as placeholders |
+| Photos | Hack The 6ix event photos in `img/ht6`, used as placeholders |
 | Hosting | GitHub Pages |
 
 To run it locally, open `index.html` in a browser, or serve the folder with any static server.
 
 ## About
 
-Designed and built by Daryna Volytska in one afternoon at the Hack the 6ix Design Sprint, a hands-on design challenge hosted by Hack the 6ix as part of Support the 6ix, where it won 1st place. I used Claude Code to develop the idea and build it in code for faster prototyping.
+Designed and built by Daryna Volytska in one afternoon at the Hack The 6ix Design Sprint, a hands-on design challenge hosted by Hack The 6ix as part of Support the 6ix, where it won 1st place. I used Claude Code to develop the idea and build it in code for faster prototyping.
 
-Photos are from Hack the 6ix and are placeholders for this prototype.
+Photos are from Hack The 6ix and are placeholders for this prototype.

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="color-scheme" content="light">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hack the 6ix Transit</title>
+<title>Hack The 6ix Transit</title>
 <style>
 /* Jost, under the SIL Open Font License (fonts/OFL.txt). Regular is weight 400. Bold is 500 with a bit more space between letters. Both have the round "a". */
 @font-face{font-family:Jost;src:url("fonts/jost-regular.woff2") format("woff2");font-weight:400;font-display:swap}
@@ -67,7 +67,7 @@ body{display:flex;flex-direction:column;min-height:100vh}body>main{flex:none}
 .foot .rnd{width:28px;height:28px}.foot .rnd img{height:18px}
 </style>
 <header class="top"><div class="wrap">
-<a class="logo" href="#map"><span class="rnd"><img src="img/ht6-logo.png" alt="Hack the 6ix"></span>HT6 Transit</a>
+<a class="logo" href="#map"><span class="rnd"><img src="img/ht6-logo.png" alt="Hack The 6ix"></span>HT6 Transit</a>
 <nav class="nav"><a href="#map" id="nMap">Map</a><a href="#shared" id="nLines">My shares</a><a href="#saved" id="nFav">Saved</a></nav>
 <a class="up" href="#upload"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 16V4M6 10l6-6 6 6M4 20h16"/></svg><span>Upload</span></a>
 </div></header>
@@ -167,19 +167,31 @@ a.mini.fill{height:40px;padding:0 16px;border:0;background:var(--ink);color:var(
 .card .go{display:flex;justify-content:space-between;margin-top:12px;font-weight:700;font-size:var(--sm)}
 .cards{display:none}
 @media(max-width:760px){.cards{display:grid;grid-template-columns:1fr;margin:8px 0 24px}.legend{display:none}.map svg{min-width:860px}.panel{margin-bottom:32px}}
+/* phones: a fold-out map, one day per fold */
+.fmap{display:none}
+@media(max-width:600px){.hero{padding:24px 0 12px}.cards,.mapbox{display:none}.fmap{display:block;margin:0 calc(-1*max(4vw,16px))}.latest{margin-top:16px;border-top:0}}
+.fmini{padding:4px 16px 6px}.fmini svg{display:block;width:100%;max-width:400px;margin:auto}
+.fmap text{fill:var(--ink);font-family:Jost,sans-serif;font-size:15px}.fmap .nm{font-weight:700}.fmap .tm{fill:var(--mute);font-size:13px}
+.fmap .fd{cursor:pointer}.fmap .fd .ml{transition:opacity .2s}.fmap a,.fmap .tr{cursor:pointer}
+.fday{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.fday b{display:block;font-size:var(--h3);line-height:1.15}
+.fold{overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.fold::-webkit-scrollbar{display:none}.fold .in{position:relative}.fold svg{display:block}
+.fold .sn{position:absolute;top:0;width:346px;height:1px;scroll-snap-align:start}
 </style>
 <div class="wrap">
 <section class="hero">
 <div class="hrow"><div><h1>Ride the weekend</h1>
-<p>Hack the 6ix · July 17–19 · <span id="tot">12,406</span> photos</p></div>
+<p>Hack The 6ix · July 17–19 · <span id="tot">12,406</span> photos</p></div>
 <div class="legend" id="legend" aria-hidden="true"></div></div>
 </section>
 
 <div class="cards" id="cards"></div>
+<div class="fmap" id="fmap"><div class="fmini" id="fmini"></div><div class="fday" id="fday" aria-live="polite"></div><div class="fold" id="fold" tabindex="0" aria-label="Map in three folds, one per day. Swipe sideways."></div></div>
 <div class="mapbox">
 <aside class="fcardx" id="panel" aria-live="polite" hidden></aside>
 <div class="map" id="sysmap">
-<svg viewBox="14 40 984 520" role="img" aria-label="Hack the 6ix Transit system map" aria-describedby="md"><desc id="md">Line 1 Friday, Line 2 Saturday and Line 3 Sunday, crossing at Main Stage and joined by two midnight junctions, with Lake Ontario at the bottom.</desc>
+<svg viewBox="14 40 984 520" role="img" aria-label="Hack The 6ix Transit system map" aria-describedby="md"><desc id="md">Line 1 Friday, Line 2 Saturday and Line 3 Sunday, crossing at Main Stage and joined by two midnight junctions, with Lake Ontario at the bottom.</desc>
 <path d="M0 498 Q250 480 505 498 T1010 498 V560 H0Z" fill="var(--lake)"/>
 <text x="506" y="534" text-anchor="middle" class="tm" style="font-style:italic">Lake Ontario</text>
 <g class="ln" data-l="1">
@@ -637,7 +649,7 @@ a.mini{text-decoration:none;color:var(--ink)}
 </main>
 <main id="vSoon" hidden><div class="wrap" style="padding:64px 0 96px;text-align:center"><h1 style="font-size:36px;margin:0" id="soonT">Upload</h1><p class="small">This screen is next in the build.</p><a class="pill" href="#map" style="text-decoration:none;color:var(--ink);margin-top:12px">Back to the map</a></div></main>
 
-<footer class="foot"><div class="wrap"><span class="rnd"><img src="img/ht6-logo.png" alt=""></span><span>© 2026 Hack the 6ix. All rights reserved.</span><span class="aiu"><button class="aib" aria-describedby="aiTip" aria-expanded="false">AI usage</button><span class="aitip" id="aiTip" role="tooltip">I used Claude Code to develop my idea and build it in code for faster prototyping.</span></span></div></footer>
+<footer class="foot"><div class="wrap"><span class="rnd"><img src="img/ht6-logo.png" alt=""></span><span>© 2026 Hack The 6ix. All rights reserved.</span><span class="aiu"><button class="aib" aria-describedby="aiTip" aria-expanded="false">AI usage</button><span class="aitip" id="aiTip" role="tooltip">I used Claude Code to develop my idea and build it in code for faster prototyping.</span></span></div></footer>
 <div class="toast" id="toast" role="status"></div>
 <script>
 {
@@ -890,6 +902,52 @@ const f=up.groups[0];$('udView').href=`#line-${f.li+1}-stop-${f.si}`;
 $('uPrev').hidden=true;$('uDone').hidden=false;document.querySelector('.upw').classList.remove('wide');window.scrollTo(0,0);const tr=document.querySelector('.train');tr.style.animation='none';tr.offsetWidth;tr.style.animation='';};
 $('udMore').onclick=resetUp;
 function resetUp(){document.querySelector('.upw').classList.remove('wide');$('uChoose').hidden=false;$('uPrev').hidden=true;$('uDone').hidden=true;try{const n=localStorage.getItem('ht6name');if(n)$('uName').value=n;}catch(_){}}
+/* Fold-out map for phones. Coordinates per stop: [day,stop,dotX,dotY,labelX,labelY,anchor,photoX,photoY,w,h] */
+const A=346,B=692;
+const ROOMY={h:590,p:[[[48,80],[190,80],[250,140],[250,290],[190,350],[100,350],[56,394],[56,466],[110,520],[346,520]],[[0,520],[70,520],[110,480],[110,400],[60,350],[60,230],[110,180],[230,180],[270,220],[270,444],[346,520]],[[0,520],[200,520],[260,460],[260,380],[200,320],[110,320],[60,270],[60,160],[130,90],[290,90]]],n:[
+[0,0,48,80,36,42,'start',36,104,76,57],[0,1,170,80,170,42,'middle',124,104,74,57],[0,2,250,170,270,166,'start',270,194,68,54],[0,3,250,262,230,267,'end',146,186,84,63],
+[0,4,150,350,150,318,'middle',112,370,80,60],[0,5,56,452,76,450,'start',204,436,84,62],[0,6,A,520,A-2,554,'end'],
+[1,0,A+110,440,A+130,444,'start',A+130,346,112,78],[1,1,A+60,290,A+80,288,'start',A+160,240,96,70],[1,2,A+170,180,A+170,142,'middle',A+114,36,112,84],[1,3,A+270,310,A+288,308,'start',A+288,234,54,54],[1,4,B,520,B-2,554,'end'],
+[2,0,B+120,520,B+120,552,'middle',B+76,434,88,64],[2,1,B+260,420,B+280,418,'start',B+280,446,88,64],[2,2,B+150,320,B+150,282,'middle',B+106,342,96,70],[2,3,B+60,215,B+82,220,'start',B+178,182,96,66],[2,4,B+168,90,B+168,52,'middle',B+130,110,80,60],[2,5,B+290,90,B+290,52,'middle',B+250,110,84,60]]};
+const TIGHT={h:428,p:[[[48,56],[210,56],[250,96],[250,190],[214,226],[84,226],[44,266],[44,330],[84,370],[346,370]],[[0,370],[60,370],[100,330],[100,270],[56,226],[56,130],[100,86],[210,86],[250,126],[250,274],[346,370]],[[0,370],[206,370],[250,326],[250,266],[206,222],[100,222],[60,182],[60,116],[110,66],[290,66]]],n:[
+[0,0,48,56,36,22,'start',36,76,74,50],[0,1,166,56,166,22,'middle',126,76,76,50],[0,2,250,110,268,106,'start',268,130,70,50],[0,3,250,180,230,158,'end',58,146,82,58],
+[0,4,140,226,140,252,'middle',192,244,76,52],[0,5,44,300,64,298,'start',192,306,76,50],[0,6,A,370,A-2,402,'end'],
+[1,0,A+100,300,A+120,298,'start',A+124,224,96,54],[1,1,A+56,170,A+76,168,'start',A+160,158,78,54],[1,2,A+155,86,A+155,52,'middle',A+118,102,76,44],[1,3,A+250,220,A+270,218,'start',A+270,148,66,52],[1,4,B,370,B-2,402,'end'],
+[2,0,B+110,370,B+110,402,'middle',B+70,300,80,54],[2,1,B+250,296,B+270,294,'start',B+270,320,84,54],[2,2,B+150,222,B+150,188,'middle',B+110,240,82,52],[2,3,B+60,150,B+82,148,'start',B+184,136,80,48],[2,4,B+150,66,B+150,32,'middle',B+122,82,76,44],[2,5,B+290,66,B+290,32,'middle',B+268,84,84,52]]};
+const SPOT=[[[70,48],[90,48],[110,48],[130,48],[165,48],[202,36],[284,24]],[[284,38],[284,53],[278,74],[240,80],[208,80]],[[182,80],[156,80],[130,66],[130,48],[130,30],[130,14]]];
+{
+const HOURS=[[0,17,18,19.5,20,21,24],[32,34,36,42,48],[56,58,59,63,64,65]];/* hours since Friday midnight, Toronto time */
+const PIC=[['atrium-group','friends-portrait','ht6-letters-monitor','stage-demo','team-up-crowd','laptops-closeup'],['drinks-table','workshop-room','lunch-table','pink-hat'],['window-table','racing-game','hardhat-demo','stage-presentation','stairs','lecture-hall-crowd']];
+/* the stop that's on right now, or -1 before and after the weekend. Add ?now=2026-07-18T11:15 to the address to see it at another time */
+const q=new URLSearchParams(location.search).get('now'),t0=Date.parse('2026-07-17T00:00-04:00');
+const nowStop=()=>{const h=((q?Date.parse(q+'-04:00'):Date.now())-t0)/36e5;if(!(h>=12&&h<72))return -1;let k=0;HOURS.flat().forEach((x,i)=>{if(h>=x)k=i;});return k;};
+const smooth=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
+const lines=['66,48 190,48 214,24 284,24','284,24 284,68 272,80 208,80','208,80 130,80 130,14'];
+const labs=[[18,48,34,'start','Fri','M0 0H122V66H0Z'],[306,54,322,'start','Sat','M240 36H358V104H240Z'],[106,80,90,'end','Sun','M50 66H206V104H50Z']];
+const f=$('fold'),mini=$('fmini');let day=-1,k=-2,key='';
+mini.innerHTML=`<svg viewBox="0 0 358 104" role="group" aria-label="The whole weekend. Tap a line to jump to that day.">${lines.map((p,i)=>{const [x,y,tx,an,n,hit]=labs[i];return `<g class="fd" data-d="${i}" role="button" tabindex="0" aria-label="Show ${L[i].name}"><path d="${hit}" fill="transparent"/><polyline points="${p}" fill="none" stroke="transparent" stroke-width="30"/><polyline class="ml" points="${p}" fill="none" style="stroke:${L[i].c}" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${x}" cy="${y}" r="12" style="fill:${L[i].c}"/><text x="${x}" y="${y+5}" text-anchor="middle" class="nm" style="font-size:14px;fill:${L[i].ink}">${i+1}</text><text class="mt" x="${tx}" y="${y+5}" text-anchor="${an}">${n}</text></g>`;}).join('')}${[[284,24],[208,80],[130,48]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="6" fill="#fff" stroke="#111" stroke-width="3" pointer-events="none"/>`).join('')}<text x="142" y="68" class="tm" pointer-events="none">Main Stage</text><circle id="fhere" r="8" fill="#111" stroke="#fff" stroke-width="2.5" pointer-events="none"/></svg>`;
+const setDay=d=>{if(d===day)return;day=d;const l=L[d];mini.querySelectorAll('.fd').forEach((g,i)=>{g.querySelector('.ml').style.opacity=i===d?1:.3;g.querySelector('.mt').classList.toggle('nm',i===d);g.setAttribute('aria-current',i===d);});
+$('fday').innerHTML=`<div><b>${l.name}</b><span class="small">${l.stops.length} stops · ${fmt(tot(l))} photos</span></div><a class="sign" href="#line-${l.id}" aria-label="See all of ${l.name}">See all<span aria-hidden="true">→</span></a>`;};
+const go=d=>f.scrollTo({left:d*346,behavior:smooth()});
+const draw=()=>{if(!f.clientWidth)return;const M=innerHeight>=780?ROOMY:TIGHT,W=692+Math.max(346,f.clientWidth),kk=nowStop(),id=[M.h,W,kk].join();if(id===key)return;key=id;
+if(kk!==k){k=kk;const n=k<0?null:M.n[k];$('fhere').style.display=n?'':'none';if(n){const [x,y]=SPOT[n[0]][n[1]];$('fhere').setAttribute('cx',x);$('fhere').setAttribute('cy',y);}setDay(n?n[0]:0);}
+const ly=M.h+24,H=ly+36;let wave=`M0 ${ly}`;for(let x=0,i=0;x<W;x+=180,i++)wave+=` Q${x+90} ${ly+(i%2?10:-10)} ${x+180} ${ly}`;
+f.innerHTML=`<div class="in" style="width:${W}px"><svg width="${W}" height="${H}"><path d="${wave} V${H} H0Z" style="fill:var(--lake)"/>
+${M.p.map((p,i)=>`<polyline points="${p.map(([x,y])=>`${x+i*346},${y}`).join(' ')}" fill="none" style="stroke:${L[i].c}" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/>`).join('')}
+<defs>${M.n.map((n,i)=>n[7]!=null?`<clipPath id="fc${i}"><rect x="${n[7]}" y="${n[8]}" width="${n[9]}" height="${n[10]}" rx="8"/></clipPath>`:'').join('')}</defs>
+${M.n.map(([d,s,x,y,lx,ty,an,px,py,w,h],i)=>{const l=L[d],[n,t,,j]=l.stops[s],on=i===k,later=k>=0&&i>k,nx=an==='start'?lx:an==='end'?lx-40:lx-20;
+return `<a href="#line-${l.id}-stop-${s}" ${later?'data-later="1"':''} aria-label="${n}, ${l.name}, ${t}${on?', happening now':later?', no photos yet':''}"><circle cx="${x}" cy="${y}" r="24" fill="transparent"/>${px!=null&&!later?`<image href="img/ht6/${PIC[d][s]}.jpg" x="${px}" y="${py}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice" clip-path="url(#fc${i})"/>`:''}<circle cx="${x}" cy="${y}" r="${on||j?12:8}" style="fill:${on?'#111':'#fff'};stroke:${on?'#fff':j?'#111':l.c};stroke-width:${on?3:j?5:4}"/><text x="${lx}" y="${ty}" text-anchor="${an}" class="${on||j?'nm':''}">${n}</text>${on?`<rect x="${nx}" y="${ty+4}" width="40" height="19" rx="4" fill="#111"/><text x="${nx+20}" y="${ty+18}" text-anchor="middle" class="nm" style="font-size:13px;fill:#fff">Now</text>`:`<text x="${lx}" y="${ty+15}" text-anchor="${an}" class="tm">${s===6?'Fri to Sat':d===1&&s===4?'Sat to Sun':t}</text>`}</a>`;}).join('')}
+${[1,2].map(d=>{const x=(d-1)*346+(d===1?36:50),y=M.h-44,w=d===1?204:194;return `<g class="tr" data-to="${d}" role="button" tabindex="0" aria-label="Transfer to ${L[d].name}"><rect x="${x-6}" y="${y-2}" width="${w+12}" height="46" fill="transparent"/><rect x="${x}" y="${y}" width="${w}" height="40" rx="5" fill="#111"/><text x="${x+12}" y="${y+25}" class="nm" style="fill:#fff">Transfer to</text><circle cx="${x+106}" cy="${y+20}" r="11" style="fill:${L[d].c}"/><text x="${x+106}" y="${y+25}" text-anchor="middle" class="nm" style="font-size:14px;fill:#fff">${d+1}</text><text x="${x+123}" y="${y+25}" class="nm" style="fill:#fff">${L[d].name.slice(0,3)}</text><path d="M${x+w-34} ${y+20}h18m-6-6l6 6l-6 6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>`;}).join('')}</svg>${[0,1,2].map(i=>`<span class="sn" style="left:${i*346}px"></span>`).join('')}</div>`;
+f.scrollLeft=day*346;};
+f.addEventListener('scroll',()=>{if(f.clientWidth)setDay(Math.min(2,Math.round(f.scrollLeft/346)));},{passive:true});
+const act=e=>{const g=e.target.closest('.fd,.tr');if(g)go(+(g.dataset.d||g.dataset.to));};
+const tap=e=>{const a=e.target.closest('a[data-later]');if(a){e.preventDefault();toast('No photos yet. This stop is still ahead.');}else act(e);if(e.detail)document.activeElement.blur();};
+[f,mini].forEach(el=>{el.addEventListener('click',tap);el.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest('.fd,.tr')){e.preventDefault();act(e);}});});
+f.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();go(Math.max(0,Math.min(2,day+d)));}});
+/* coming back from a stop: the map returns to the day you left */
+const ro=new ResizeObserver(()=>{if(!f.clientWidth)return;const d=day;draw();if(d>=0)f.scrollLeft=d*346;});ro.observe(f);setInterval(draw,60000);
+}
+
 function route(){
 const h=location.hash.slice(1)||'map',m=h.match(/^line-([123])$/),sm=h.match(/^line-([123])-stop-(\d+)$/),soon=false,upv=h==='upload',sh=h==='shared',fv=h==='saved';
 $('vMap').hidden=!!m||!!sm||soon||sh||fv||upv;$('adv').hidden=advOff||$('vMap').hidden;$('vUp').hidden=!upv;if(upv){resetUp();window.scrollTo(0,0);}$('vShared').hidden=!sh;$('vFavs').hidden=!fv;$('nFav').classList.toggle('on',fv);if(fv){renderFavs();window.scrollTo(0,0);}if(sh){renderShares();window.scrollTo(0,0);}$('vLine').hidden=!m;$('vStop').hidden=!sm;$('vSoon').hidden=!soon;
