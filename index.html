@@ -88,9 +88,12 @@ body{display:flex;flex-direction:column;min-height:100vh}body>main{flex:none}
 .rb i{position:absolute;top:-9px;right:-9px;width:20px;height:20px;border-radius:50%;background:var(--alert);color:#fff;font-style:normal;font-size:13px;line-height:1;border:2px solid var(--bg);display:flex;align-items:center;justify-content:center}
 .svc p{margin:3px 0 0;font-size:var(--body);color:var(--ink);line-height:1.4}
 .legend{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-.lg{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px 0 6px;border:1.5px solid light-dark(#d6d6d6,#3a3a3a);border-radius:999px;font-weight:400;font-size:var(--sm)}
+.lg{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px 0 6px;border:1.5px solid light-dark(#d6d6d6,#3a3a3a);border-radius:999px;font:inherit;letter-spacing:inherit;font-weight:400;font-size:var(--sm);background:none;color:inherit;cursor:pointer}
 .lg{transition:border-color .2s,opacity .2s}.legend.dim .lg:not(.on){opacity:.4}.lg.on{border-color:var(--ink)}
-.lg.on{border-width:2px;font-weight:700}
+.lg.on{border-color:transparent;font-weight:700}
+.lg{position:relative}.lg.on::before{content:"";position:absolute;inset:-1.5px;border:2px solid var(--ink);border-radius:inherit}
+/* keeps room for the bold name, so the pills don't move when one is highlighted */
+.lgn{display:inline-grid}.lgn::after{content:attr(data-n);height:0;overflow:hidden;visibility:hidden;font-weight:700}
 .hint{font-size:var(--sm);color:light-dark(#9b9b9b,#767676);margin-left:4px}
 .map{margin:8px 0 0;overflow-x:auto}
 .map .hit{stroke:transparent;stroke-width:40;pointer-events:stroke}
@@ -183,7 +186,7 @@ a.mini.fill{height:40px;padding:0 16px;border:0;background:var(--ink);color:var(
 <section class="hero">
 <div class="hrow"><div><h1>Ride the weekend</h1>
 <p>Hack The 6ix · July 17–19 · <span id="tot">12,406</span> photos</p></div>
-<div class="legend" id="legend" aria-hidden="true"></div></div>
+<div class="legend" id="legend" role="group" aria-label="Days"></div></div>
 </section>
 
 <div class="cards" id="cards"></div>
@@ -671,7 +674,7 @@ $('cards').innerHTML=L.map(l=>`<a class="card" href="#line-${l.id}" data-l="${l.
 <div class="go"><span>Ride this line</span><span>→</span></div></a>`).join('');
 
 let sel=null;
-$('legend').innerHTML=L.map(l=>`<span class="lg" data-l="${l.id}"><span class="bdg" style="background:${l.c};color:${l.ink}">${l.id}</span>${l.name.slice(0,3)}</span>`).join('');
+$('legend').innerHTML=L.map(l=>`<button type="button" class="lg" data-l="${l.id}" aria-label="${l.name}, ${l.date}: open Line ${l.id}"><span class="bdg" style="background:${l.c};color:${l.ink}">${l.id}</span><span class="lgn" data-n="${l.name.slice(0,3)}">${l.name.slice(0,3)}</span></button>`).join('');
 const lns=[...document.querySelectorAll('.map .ln')],lgs=[...document.querySelectorAll('.lg')];
 const th=(l,si,i,more,to)=>`<a class="tl" href="${to||'#line-'+l.id}" aria-label="${more?'See all photos':l.stops[si][0]+', Line '+l.id}" style="--lc2:${l.c}"><div class="ph">${more?`<span class="more">+${fmt(more)}</span>`:''}</div></a>`;
 function panel(){const c=$('panel');if(sel===null){c.hidden=true;return;}
@@ -688,6 +691,8 @@ lns.forEach(g=>{const i=+g.dataset.l,l=L[i-1];g.setAttribute('tabindex','0');g.s
 const hit=g.querySelector('polyline').cloneNode();hit.setAttribute('class','hit');g.prepend(hit);
 g.addEventListener('mouseenter',()=>pick(i));g.addEventListener('mouseleave',()=>pick(null));g.addEventListener('focus',()=>pick(i));g.addEventListener('blur',()=>pick(null));
 g.addEventListener('click',()=>{navForward=true;location.hash='line-'+i;});g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();navForward=true;location.hash='line-'+i;}});});
+lgs.forEach(b=>{const i=+b.dataset.l;b.addEventListener('mouseenter',()=>pick(i));b.addEventListener('focus',()=>pick(i));b.addEventListener('blur',()=>pick(null));b.addEventListener('click',()=>{pick(null);navForward=true;location.hash='line-'+i;});});
+$('legend').addEventListener('mouseleave',()=>pick(null));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&sel!==null)pick(null);});
 pick(null);
 
